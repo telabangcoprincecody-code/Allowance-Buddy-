@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2563eb" />
+<title>Daily Allowance Tracker</title>
+<style>
+:root{--blue:#2563eb;--blue2:#1d4ed8;--ink:#172033;--muted:#667085;--bg:#f4f7fb;--line:#e7ebf2;--green:#15803d;--red:#dc2626;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;min-height:100vh;padding-bottom:32px}.top{background:linear-gradient(135deg,#2563eb,#4f46e5);color:white;padding:25px 20px 32px;border-radius:0 0 28px 28px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;font-size:23px}.brand h1{font-size:18px;margin:0}.brand p{margin:3px 0 0;color:#dbeafe;font-size:12px}.date{font-size:12px;color:#e0e7ff;text-align:right}.welcome{margin-top:28px}.welcome h2{font-size:25px;letter-spacing:-.6px;margin:0 0 6px}.welcome p{margin:0;color:#dbeafe;font-size:14px}.content{padding:0 16px;margin-top:-16px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:var(--card);border:1px solid #edf0f6;border-radius:17px;padding:15px 12px;box-shadow:0 6px 20px #17203308}.stat .label{font-size:11px;color:var(--muted);margin-bottom:9px}.stat .amount{font-size:clamp(16px,4vw,23px);font-weight:750;letter-spacing:-.5px;overflow-wrap:anywhere}.stat .hint{font-size:10px;color:var(--muted);margin-top:7px}.green{color:var(--green)}.blue{color:var(--blue)}.section{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:16px;padding:18px;box-shadow:0 5px 18px #17203306}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.section h3{font-size:16px;margin:0}.section-sub{font-size:12px;color:var(--muted);margin:5px 0 0}.pill{border:0;background:#eff6ff;color:var(--blue2);padding:8px 11px;border-radius:11px;font-size:12px;font-weight:700}.tabs{display:flex;gap:7px;background:#eef2f8;border-radius:13px;padding:4px;margin-bottom:16px}.tab{flex:1;border:0;border-radius:10px;background:transparent;color:#64748b;padding:10px 5px;font-size:12px;font-weight:700}.tab.active{background:white;color:var(--blue);box-shadow:0 2px 5px #0f172a0d}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#475467;font-weight:650}.field input,.field select{width:100%;min-width:0;border:1px solid #dbe2ec;border-radius:11px;padding:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#7aa5ff;box-shadow:0 0 0 3px #2563eb15}.primary{border:0;background:var(--blue);color:white;font-weight:750;padding:13px 16px;border-radius:12px;width:100%;margin-top:14px}.primary:active{background:var(--blue2)}.list{display:flex;flex-direction:column;gap:10px}.item{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f2f6}.item:last-child{border-bottom:0;padding-bottom:0}.item-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#eff6ff;font-size:19px;flex-shrink:0}.item-main{flex:1;min-width:0}.item-main strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item-main span{display:block;font-size:11px;color:var(--muted);margin-top:4px}.item-amount{text-align:right;font-size:13px;font-weight:750;white-space:nowrap}.item-amount small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:4px}.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}.empty .emoji{font-size:28px;margin-bottom:8px}.filterrow{display:flex;gap:8px;margin-bottom:10px}.filterrow select{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-size:12px}.delete{border:0;background:#fff1f2;color:#be123c;border-radius:8px;padding:7px;font-size:11px;margin-left:7px}.foot{text-align:center;color:#98a2b3;font-size:11px;padding:22px 18px}.note{background:#f0fdf4;border:1px solid #dcfce7;border-radius:12px;padding:11px 12px;color:#166534;font-size:12px;line-height:1.5;margin-top:12px}.hidden{display:none!important}
+@media(min-width:720px){.top{padding:30px 34px 42px}.content{padding:0 28px}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.section{margin-top:18px}.stats{gap:14px}.stat{padding:18px}.welcome h2{font-size:30px}}
+@media(max-width:380px){.stats{gap:7px}.stat{padding:12px 9px}.stat .label{font-size:10px}.section{padding:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.date{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="topline"><div class="brand"><div class="logo">💰</div><div><h1>Allowance Buddy</h1><p>Daily allowance made simple</p></div></div><div class="date" id="todayLabel"></div></div>
+  <div class="welcome"><h2>Good day! 👋</h2><p>Plan your money. Track your spending. Reach your goals.</p></div>
+</header>
+<main class="content">
+  <section class="stats" aria-label="Allowance summary">
+    <div class="stat"><div class="label">Today's allowance</div><div class="amount blue" id="todayTotal">₱0.00</div><div class="hint">Money received today</div></div>
+    <div class="stat"><div class="label">Spent today</div><div class="amount" id="todaySpent">₱0.00</div><div class="hint">Your recorded expenses</div></div>
+    <div class="stat"><div class="label">Left to use</div><div class="amount green" id="todayBalance">₱0.00</div><div class="hint">Today's remaining balance</div></div>
+  </section>
+  <div class="dashboard-grid">
+    <section class="section">
+      <div class="section-head"><div><h3>Quick entry</h3><p class="section-sub">Add an allowance or record spending.</p></div><span>✍️</span></div>
+      <div class="tabs"><button class="tab active" data-mode="allowance">＋ Allowance</button><button class="tab" data-mode="expense">－ Expense</button></div>
+      <form id="entryForm">
+        <div class="formgrid">
+          <div class="field full"><label for="person">For</label><select id="person"><option>Student</option><option>Teacher</option></select></div>
+          <div class="field full"><label for="description" id="descLabel">Source / description</label><input id="description" maxlength="70" placeholder="e.g. Daily allowance" required /></div>
+          <div class="field"><label for="amount">Amount (₱)</label><input id="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="100.00" required /></div>
+          <div class="field"><label for="entryDate">Date</label><input id="entryDate" type="date" required /></div>
+          <div class="field full"><label for="category">Category</label><select id="category"><option>General</option><option>Food</option><option>Transport</option><option>School supplies</option><option>Printing</option><option>Projects</option><option>Other</option></select></div>
+        </div>
+        <button class="primary" id="submitBtn" type="submit">＋ Add allowance</button>
+      </form>
+      <div class="note">🔒 Your entries stay in this browser on this device. This demo does not send data to a server.</div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><h3>Recent activity</h3><p class="section-sub">Your latest allowance and expense entries.</p></div><span>📋</span></div>
+      <div class="filterrow"><select id="personFilter" aria-label="Filter by role"><option value="All">All people</option><option>Student</option><option>Teacher</option></select><select id="typeFilter" aria-label="Filter by entry type"><option value="All">All entries</option><option value="allowance">Allowances</option><option value="expense">Expenses</option></select></div>
+      <div class="list" id="activityList"></div>
+    </section>
+  </div>
+  <section class="section">
+    <div class="section-head"><div><h3>Spending overview</h3><p class="section-sub">See how much has been recorded for each category today.</p></div><span>📊</span></div>
+    <div id="categoryOverview" class="list"></div>
+  </section>
+  <div class="foot">Allowance Buddy · Simple budgeting for students and teachers</div>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+$('#todayLabel').textContent=new Date().toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric',year:'numeric'});$('#entryDate').value=dateISO();
+let mode='allowance';let entries=[];try{entries=JSON.parse(localStorage.getItem('allowanceBuddyEntries')||'[]');if(!Array.isArray(entries))entries=[]}catch(e){entries=[]}
+function persist(){try{localStorage.setItem('allowanceBuddyEntries',JSON.stringify(entries))}catch(e){alert('Could not save on this device. Your browser storage may be full or disabled.')}}
+function setMode(next){mode=next;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('#descLabel').textContent=mode==='allowance'?'Source / description':'What did you spend on?';$('#description').placeholder=mode==='allowance'?'e.g. Daily allowance':'e.g. Lunch';$('#submitBtn').textContent=mode==='allowance'?'＋ Add allowance':'－ Add expense';$('#submitBtn').style.background=mode==='allowance'?'var(--blue)':'#15803d'}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('#entryForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('#amount').value);if(!Number.isFinite(amount)||amount<=0){alert('Please enter an amount greater than zero.');return}entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),type:mode,person:$('#person').value,description:$('#description').value.trim(),amount,date:$('#entryDate').value,category:$('#category').value,createdAt:Date.now()});persist();$('#description').value='';$('#amount').value='';render();});
+$('#personFilter').addEventListener('change',render);$('#typeFilter').addEventListener('change',render);
+function render(){const today=dateISO();const todays=entries.filter(x=>x.date===today);const allowances=todays.filter(x=>x.type==='allowance').reduce((s,x)=>s+x.amount,0);const spent=todays.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);$('#todayTotal').textContent=money(allowances);$('#todaySpent').textContent=money(spent);$('#todayBalance').textContent=money(allowances-spent);$('#todaySpent').className='amount '+(spent>allowances?'':'');$('#todayBalance').className='amount '+(allowances-spent<0?'':'green');
+ const pf=$('#personFilter').value,tf=$('#typeFilter').value;const shown=entries.filter(x=>(pf==='All'||x.person===pf)&&(tf==='All'||x.type===tf)).slice(0,30);const list=$('#activityList');if(!shown.length){list.innerHTML='<div class="empty"><div class="emoji">🧾</div>No entries yet.<br>Add an allowance or expense to get started.</div>'}else{list.innerHTML='';shown.forEach(x=>{const row=document.createElement('div');row.className='item';const ico=document.createElement('div');ico.className='item-icon';ico.textContent=x.type==='allowance'?'💵':({'Food':'🍱','Transport':'🚌','School supplies':'📚','Printing':'🖨️','Projects':'🧩','Other':'🛍️'}[x.category]||'🧾');const main=document.createElement('div');main.className='item-main';const title=document.createElement('strong');title.textContent=x.description|| (x.type==='allowance'?'Allowance':'Expense');const sub=document.createElement('span');sub.textContent=`${x.person} · ${x.category} · ${new Date(x.date+'T12:00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric'})}`;main.append(title,sub);const amt=document.createElement('div');amt.className='item-amount';amt.style.color=x.type==='allowance'?'var(--green)':'var(--red)';amt.textContent=(x.type==='allowance'?'+':'−')+money(x.amount);const small=document.createElement('small');small.textContent=x.type==='allowance'?'Received':'Spent';amt.appendChild(small);const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.setAttribute('aria-label','Delete '+(x.description||'entry'));del.addEventListener('click',()=>{if(confirm('Delete this entry?')){entries=entries.filter(y=>y.id!==x.id);persist();render()}});row.append(ico,main,amt,del);list.appendChild(row)})}
+const cats={};todays.filter(x=>x.type==='expense').forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);const overview=$('#categoryOverview');overview.innerHTML='';const sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);if(!sorted.length){overview.innerHTML='<div class="empty">No expenses recorded today.</div>'}else{const max=sorted[0][1]||1;sorted.forEach(([name,value])=>{const row=document.createElement('div');row.style.padding='5px 0 10px';const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px';const label=document.createElement('span');label.textContent=name;const val=document.createElement('strong');val.textContent=money(value);head.append(label,val);const track=document.createElement('div');track.style.cssText='height:7px;border-radius:20px;background:#edf2f7;overflow:hidden';const bar=document.createElement('div');bar.style.cssText=`height:100%;width:${Math.max(3,value/max*100)}%;background:linear-gradient(90deg,#3b82f6,#6366f1);border-radius:20px`;track.appendChild(bar);row.append(head,track);overview.appendChild(row)})}}
+render();
+</script>
+</body>
+</html>
